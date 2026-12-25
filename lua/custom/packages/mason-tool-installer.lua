@@ -2,6 +2,7 @@ local ensure_installed = {}
 
 local language_servers = require 'custom.packages.language-servers'
 local debug_adapters = require 'custom.packages.debug-adapters'
+local formatters = require 'custom.packages.formatters'
 
 for _, server in ipairs(language_servers) do
   if (server.mason_name ~= nil) and not server.disabled then
@@ -15,7 +16,12 @@ for _, adapter in ipairs(debug_adapters) do
   end
 end
 
-vim.list_extend(ensure_installed, require 'custom.packages.formatters')
+for _, formatter in ipairs(formatters.configs) do
+  if formatter.mason_name ~= nil then
+    table.insert(ensure_installed, formatter.mason_name)
+  end
+end
+
 vim.list_extend(ensure_installed, require 'custom.packages.linters')
 
 ---@module 'lazy'
